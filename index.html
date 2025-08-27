@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital + User Location</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Step 1: Default map center (Abuja)
+        const map = L.map('map').setView([9.0765, 7.3986], 12);
+
+        // Step 2: OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        // Step 3: User location
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition((pos) => {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+
+                // User marker
+                L.marker([lat, lon]).addTo(map).bindPopup('📍 You are here').openPopup();
+                map.setView([lat, lon], 14);
+            }, (err) => {
+                console.warn('Geolocation error', err);
+            }, { enableHighAccuracy: true });
+        }
+
+        // Step 4: Hospital marker (Example: Abuja Central Hospital)
+        // Note: Hospital ke liye latitude/longitude manually add karna hoga
+        const hospitalLat = 9.0761;
+        const hospitalLon = 7.3980;
+
+        L.marker([hospitalLat, hospitalLon], {
+            icon: L.icon({
+                iconUrl: 'https://cdn-icons-png.flaticon.com/512/1483/1483336.png',
+                iconSize: [30, 30]
+            })
+        }).addTo(map).bindPopup('🏥 Abuja Central Hospital');
+    </script>
+</body>
+
+</html>
